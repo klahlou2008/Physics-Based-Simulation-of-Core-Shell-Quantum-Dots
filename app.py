@@ -107,7 +107,7 @@ if __name__ == "__main__":
     parser.add_argument("--open", action="store_true", help="Open the workbench in your default browser.")
     args = parser.parse_args()
     with ThreadingHTTPServer((args.host, args.port), Handler) as server:
-        print(f"Designing Light Backwards · http://{args.host}:{server.server_port}", flush=True)
+        print(f"Physics-Based Simulation of Core–Shell Quantum Dots · http://{args.host}:{server.server_port}", flush=True)
         if args.open:
             webbrowser.open(f"http://127.0.0.1:{server.server_port}")
         try:

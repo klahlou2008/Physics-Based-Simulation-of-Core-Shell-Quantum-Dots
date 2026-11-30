@@ -1,8 +1,8 @@
-# Designing Light Backwards
+# Physics-Based Simulation of Core–Shell Quantum Dots
 
-A local optical spectroscopy workbench for the Iterate phase of **Designing Light Backwards**, a TKS nanotechnology project. It calculates electronic and optical energies from core/shell geometry, generates numerical spectra, and records the data needed to reproduce each simulation.
+A local optical spectroscopy workbench built for the Iterate phase of a TKS nanotechnology project. It calculates electronic and optical energies from core/shell geometry, generates numerical spectra, and records the data needed to reproduce each simulation.
 
-![Single simulation in the workbench](results/workbench.png)
+[Screenshot from the initial workbench release](results/workbench.png)
 
 ## Start locally
 

@@ -15,6 +15,7 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 OUTPUT = ROOT / "docs" / "Scientific_Report.pdf"
+PROJECT_TITLE = "Physics-Based Simulation of Core–Shell Quantum Dots"
 INK = colors.HexColor("#152a37")
 TEAL = colors.HexColor("#086451")
 MUTED = colors.HexColor("#455e6b")
@@ -22,7 +23,7 @@ font_dir = Path(get_data_path()) / "fonts" / "ttf"
 pdfmetrics.registerFont(TTFont("ReportSans", str(font_dir / "DejaVuSans.ttf")))
 pdfmetrics.registerFont(TTFont("ReportSans-Bold", str(font_dir / "DejaVuSans-Bold.ttf")))
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name="ReportTitle", fontName="ReportSans-Bold", fontSize=29, leading=32,
+styles.add(ParagraphStyle(name="ReportTitle", fontName="ReportSans-Bold", fontSize=16, leading=32,
                           textColor=INK, spaceAfter=11))
 styles.add(ParagraphStyle(name="Subtitle", fontName="ReportSans", fontSize=12, leading=16,
                           textColor=MUTED, spaceAfter=20))
@@ -52,7 +53,7 @@ def page_number(canvas, doc):
     canvas.saveState()
     canvas.setFont("ReportSans-Bold", 8)
     canvas.setFillColor(TEAL)
-    canvas.drawString(47, A4[1] - 33, "DESIGNING LIGHT BACKWARDS")
+    canvas.drawString(47, A4[1] - 33, PROJECT_TITLE.upper())
     canvas.drawRightString(A4[0] - 47, A4[1] - 33, "TKS  /  ITERATE")
     canvas.setStrokeColor(colors.HexColor("#a7cac0"))
     canvas.line(47, A4[1] - 40, A4[0] - 47, A4[1] - 40)
@@ -67,13 +68,13 @@ def main():
     report = json.loads((RESULTS / "validation.json").read_text())
     performance = json.loads((RESULTS / "benchmark.json").read_text())
     doc = SimpleDocTemplate(str(OUTPUT), pagesize=A4, leftMargin=47, rightMargin=47,
-                            topMargin=57, bottomMargin=44, title="Designing Light Backwards",
+                            topMargin=57, bottomMargin=44, title=PROJECT_TITLE,
                             author="TKS Iterate Project")
     s = []
     def para(value, style="Body"):
         s.append(Paragraph(escape(value), styles[style]))
 
-    para("Designing Light Backwards", "ReportTitle")
+    para(PROJECT_TITLE, "ReportTitle")
     para("A finite-barrier simulator for core/shell quantum dot spectroscopy", "Subtitle")
     para("Abstract", "Section")
     para("We built a radial effective-mass solver that predicts the confined electronic gap, first-exciton absorption and band-edge photoluminescence from composition and geometry. We compared two CdSe/CdS band alignments against five independently sized ensembles from one publication. A radius-dependent conduction offset reduced peak error in that series and increased it in a separate thicker-shell sample. The tested simulator generated 1,000 synthetic configurations with full sampled spectra.")
