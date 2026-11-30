@@ -4,6 +4,8 @@
 
 `chen-figure1c.csv` contains digitized Chen et al. Fig. 1c data. Column x positions 169 and 269 correspond to 1.5 and 3.0 eV, with 0.015 eV per pixel. The script uses the red and blue masks for emission and absorption and the median selected row for each image column, with peak-tip pixels used near the steep red crest. Missing trace pixels are NaN. Intensities are measured relative to image row 109, clipped at zero, then divided by the largest extracted value per channel. Both curves remain on the original energy-derived wavelength positions. Digitization ambiguity of about two pixels corresponds to about ±9 nm near 610 nm. Experimental and simulated curves are independently normalized and left in absolute wavelength coordinates. Source image SHA-256 is `0863c5f82cc515eccbbe05391e946feb612f13b19d6162264111c0a28b32ff33`.
 
+From a GitHub clone, run `python data/restore_example.py` from the project root to combine the 13 archive parts and verify the original checksum.
+
 `synthetic-cdse-cds.zip` contains the configuration summary CSV, JSONL metadata, a manifest and 64-bit NumPy arrays. All arrays share the 671-point vacuum-wavelength grid, 330 to 1000 nm inclusive. Reflective intensity and absolute cross sections are outside scope. A row in the CSV corresponds to the same row in each spectra array and each line in the JSONL file. The same identity under the same model yields the same ID. The application exports equivalent full records using JSON. Individual CSV exports contain paired spectral vectors at each wavelength.
 
 | Field | Meaning |

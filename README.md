@@ -28,6 +28,10 @@ The radius-dependent model improves both peak metrics in one same-core CdSe/CdS 
 
 The baseline reconstructs a finite-barrier effective-mass model and checks a published 1S result against García-Santamaría et al. Its first-order spherical Coulomb treatment simplifies the original interface physics. The controlled extension changes only the electron band offset using independent literature values. See the [scientific report](docs/Scientific_Report.pdf), [source register](docs/sources.md) and [data dictionary](docs/DATA.md) for assumptions, residuals, benchmark and provenance.
 
+## Example dataset
+
+The GitHub copy contains the 1,000-simulation example in 13 parts. Run `python data/restore_example.py` once from the project folder to create `data/synthetic-cdse-cds.zip`. The script verifies its SHA-256 checksum. You can run fresh batches in the app independently of this example.
+
 ## Reproduce
 
 ```sh
