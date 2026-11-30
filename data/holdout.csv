@@ -1,0 +1,6 @@
+sample,core_material,core_radius_nm,shell_material,shell_thickness_nm,outer_diameter_nm,diameter_sd_nm,absorption_nm,emission_nm,pl_fwhm_ev
+S1,CdSe,1.4,CdS,0.45,3.7,0.4,560,570,0.11
+S2,CdSe,1.4,CdS,0.65,4.1,0.4,572,584,0.09
+S3,CdSe,1.4,CdS,0.85,4.5,0.5,576,590,0.09
+S4,CdSe,1.4,CdS,1.05,4.9,0.6,581,596,0.09
+S5,CdSe,1.4,CdS,1.20,5.2,0.8,584,600,0.09

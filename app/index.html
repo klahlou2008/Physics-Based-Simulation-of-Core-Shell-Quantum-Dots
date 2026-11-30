@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing Light Backwards</title>
+<link rel="stylesheet" href="styles.css">
+<script src="ui.js" defer></script>
+</head>
+<body>
+<header class="mast"><div><span class="program">TKS / NANOTECHNOLOGY</span><h1>Designing Light Backwards</h1><p>Core/shell quantum dot spectroscopy</p></div><span id="version" class="version"></span></header>
+<nav aria-label="Workbench views"><button data-tab="single" aria-pressed="true">Single simulation</button><button data-tab="batch" aria-pressed="false">Batch simulation</button><button data-tab="database" aria-pressed="false">Simulation database</button><button data-tab="evidence" aria-pressed="false">Validation</button></nav>
+<main>
+<section id="single" class="workspace">
+<aside class="panel">
+<h2>Dot structure</h2>
+<label>Core material<select id="core"></select></label>
+<label>Core radius <output id="radiusValue"></output><input id="radius" type="range" min="1.2" max="3" step=".01" value="1.4"></label>
+<label>Shell material<select id="shell"></select></label>
+<label>Shell thickness <output id="thickValue"></output><input id="thickness" type="range" min="0" max="3" step=".01" value=".85"></label>
+<label>Model<select id="model"><option value="fixed-offset">Fixed-offset baseline</option><option value="radius-offset">Radius-dependent offset</option></select></label>
+<svg id="dot" viewBox="0 0 320 162" role="img" aria-label="Scaled cross-section of the core and shell"></svg>
+<div class="legend"><span class="core-dot">Core</span><span class="shell-dot">Shell</span></div>
+</aside>
+<div class="panel results">
+<dl class="metrics"><div><dt>Electronic gap</dt><dd id="gap">—</dd></div><div><dt>First exciton</dt><dd id="absPeak">—</dd></div><div><dt>Emission peak</dt><dd id="plPeak">—</dd></div></dl>
+<div id="singleChart"></div>
+<p class="footnote" id="singleStatus" role="status"></p>
+<div class="actions"><button id="save" class="primary" disabled>Save simulation</button><button id="singleCSV" disabled>Download spectra CSV</button><button id="singleSVG" disabled>Download graph SVG</button></div>
+</div>
+</section>
+<section id="batch" class="panel" hidden>
+<h2>Batch simulation</h2>
+<form id="batchForm">
+<div class="form-grid"><label>Simulations per run<input type="number" name="count" min="1" max="1000" value="1000" required></label><label>Sampling<select name="mode"><option value="random">Random</option><option value="systematic">Systematic grid</option></select></label><label>Random seed (optional)<input type="number" name="seed" min="0" max="4294967295" placeholder="New seed each run"></label><label>Model<select name="model"><option value="fixed-offset">Fixed-offset baseline</option><option value="radius-offset">Radius-dependent offset</option></select></label>
+<label>Minimum core radius (nm)<input name="rmin" type="number" min="1.2" max="3" step=".01" value="1.2" required></label><label>Maximum core radius (nm)<input name="rmax" type="number" min="1.2" max="3" step=".01" value="3" required></label>
+<label>Minimum shell thickness (nm)<input name="smin" type="number" min="0" max="3" step=".01" value=".2" required></label><label>Maximum shell thickness (nm)<input name="smax" type="number" min="0" max="3" step=".01" value="3" required></label></div>
+<fieldset><legend>Material pairs</legend><div id="pairs" class="actions"></div></fieldset>
+<div class="actions"><button type="submit" class="primary" id="runBatch">Run batch</button><button type="button" id="stopBatch" disabled>Stop</button><button type="button" id="exportBatch" disabled>Export this batch (JSON)</button><progress id="progress" max="100" value="0"></progress></div>
+<p class="footnote" role="status" id="batchStatus">Run another batch at any time. Each random run uses a fresh seed unless you enter one.</p></form>
+</section>
+<section id="database" class="panel" hidden>
+<div class="actions toolbar"><h2>Simulation database</h2><input id="search" placeholder="Search simulations" aria-label="Search simulations"><select id="filter" aria-label="Filter material pair"><option value="">All material pairs</option></select><button id="exportSelected">Export selected JSON</button><button id="exportAll">Export all JSON</button></div>
+<p id="dbStatus" class="footnote" role="status"></p>
+<div class="table-scroll"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="details" hidden><h3 id="detailTitle"></h3><div id="detailChart"></div><div class="actions"><button id="detailCSV">Download spectra CSV</button><button id="detailSVG">Download graph SVG</button></div></div>
+</section>
+<section id="evidence" class="panel" hidden><h2>Experimental validation</h2><div id="validation"></div><img id="validationFigure" src="validation.svg" alt="Predicted and measured peaks and spectrum overlays"></section>
+</main>
+<footer>Relative intensities · Spherical effective-mass model · Local workbench</footer>
+</body>
+</html>

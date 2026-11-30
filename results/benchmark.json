@@ -1,0 +1,9 @@
+{
+  "count": 1000,
+  "seed": 2026,
+  "seconds_solve": 3.481362799000067,
+  "seconds_archive": 2.2891951209999206,
+  "bytes": 18797149,
+  "sha256": "ae1e02b1d84dfe685fdf5a70a45d973f0c4d26542dd3a8f307ef5c721f7e5c62",
+  "array_roundtrip": "passed"
+}

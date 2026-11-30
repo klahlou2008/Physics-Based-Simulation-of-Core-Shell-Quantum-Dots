@@ -1,0 +1,96 @@
+{
+  "holdout": {
+    "fixed-offset": {
+      "absorption": {
+        "n": 5,
+        "mae_nm": 17.805323139529058,
+        "rmse_nm": 18.07122356306905,
+        "mean_residual_nm": -17.805323139529058,
+        "mape_pct": 3.09159483608809,
+        "median_pct": 3.118294387916198,
+        "max_pct": 3.655801098445789
+      },
+      "emission": {
+        "n": 5,
+        "mae_nm": 14.921744137150245,
+        "rmse_nm": 15.691179006448333,
+        "mean_residual_nm": -14.921744137150245,
+        "mape_pct": 2.523657315735959,
+        "median_pct": 2.5971922284844884,
+        "max_pct": 3.453088867738927
+      }
+    },
+    "radius-offset": {
+      "absorption": {
+        "n": 5,
+        "mae_nm": 1.0584807177772064,
+        "rmse_nm": 1.4582360291456185,
+        "mean_residual_nm": -1.0584807177772064,
+        "mape_pct": 0.18474817432233817,
+        "median_pct": 0.11601533718374658,
+        "max_pct": 0.5326996350588361
+      },
+      "emission": {
+        "n": 5,
+        "mae_nm": 2.837027505914307,
+        "rmse_nm": 3.234374431288307,
+        "mean_residual_nm": 2.837027505914307,
+        "mape_pct": 0.4868799770169363,
+        "median_pct": 0.37312330448110775,
+        "max_pct": 1.001606900559744
+      }
+    }
+  },
+  "transfer": {
+    "fixed-offset": {
+      "absorption_nm": 621.637961209092,
+      "emission_nm": 642.0024513190137,
+      "absorption_error_pct": 2.282501498372147,
+      "emission_error_pct": 3.303071117619716
+    },
+    "radius-offset": {
+      "absorption_nm": 660.1447043291116,
+      "emission_nm": 683.1569477944594,
+      "absorption_error_pct": 8.618288977004052,
+      "emission_error_pct": 9.925142213264571
+    }
+  },
+  "convergence": [
+    {
+      "step_nm": 0.08,
+      "absorption_nm": 577.0011973364852
+    },
+    {
+      "step_nm": 0.04,
+      "absorption_nm": 575.928622032724
+    },
+    {
+      "step_nm": 0.02,
+      "absorption_nm": 575.6491298401655
+    },
+    {
+      "step_nm": 0.01,
+      "absorption_nm": 575.5782034663491
+    },
+    {
+      "step_nm": 0.005,
+      "absorption_nm": 575.5604354027632
+    }
+  ],
+  "transfer_measured": {
+    "absorption_nm": 607.7657,
+    "emission_nm": 621.4747,
+    "reading_uncertainty_nm": 9
+  },
+  "benchmark": {
+    "core_radius_nm": 1.5,
+    "shell_nm": 2.0,
+    "read_ev": 2.16,
+    "read_uncertainty_ev": 0.03,
+    "simulation_ev": 2.1550943743094693
+  },
+  "maximum_radius_sensitivity_nm": {
+    "absorption": 18.345010762786842,
+    "emission": 19.469079559831584
+  }
+}

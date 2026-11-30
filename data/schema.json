@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Designing Light Backwards full simulation record",
+  "type": "object",
+  "required": [
+    "simulation_id", "core_material", "core_radius_nm", "shell_material",
+    "shell_thickness_nm", "electronic_gap_ev", "absorption_peak_nm",
+    "emission_peak_nm", "wavelength_nm", "absorption", "emission", "metadata", "sampling"
+  ],
+  "properties": {
+    "simulation_id": {"type":"string","pattern":"^qd-[0-9a-f]{20}$"},
+    "core_material": {"enum":["CdSe","ZnSe"]},
+    "shell_material": {"enum":["CdS","ZnS"]},
+    "core_radius_nm": {"type":"number","minimum":1.2,"maximum":3},
+    "shell_thickness_nm": {"type":"number","minimum":0,"maximum":3},
+    "electronic_gap_ev": {"type":"number","exclusiveMinimum":0},
+    "absorption_peak_nm": {"type":"number","exclusiveMinimum":0},
+    "emission_peak_nm": {"type":"number","exclusiveMinimum":0},
+    "wavelength_nm": {"type":"array","minItems":671,"maxItems":671,"items":{"type":"number"}},
+    "absorption": {"$ref":"#/$defs/intensity"},
+    "emission": {"$ref":"#/$defs/intensity"},
+    "metadata": {"type":"object","required":["data_kind","model","model_version","parameters","validation_status"]},
+    "sampling": {"type":"object","required":["mode","seed"]}
+  },
+  "$defs": {
+    "intensity":{"type":"array","minItems":671,"maxItems":671,"items":{"type":"number","minimum":0,"maximum":1}}
+  }
+}

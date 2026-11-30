@@ -1,0 +1,13 @@
+test_ground_energy_spherical_hard_wall (test_workbench.Workbench.test_ground_energy_spherical_hard_wall) ... ok
+test_reject_bad_input (test_workbench.Workbench.test_reject_bad_input) ... ok
+test_sampling_and_lossless_archive (test_workbench.Workbench.test_sampling_and_lossless_archive) ... ok
+test_spectra_and_materials (test_workbench.Workbench.test_spectra_and_materials) ... ok
+test_zero_shell_and_grid_convergence (test_workbench.Workbench.test_zero_shell_and_grid_convergence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.054s
+
+OK
+Passed: live sliders, model selection, CSV/SVG downloads, seeded and systematic batch, database search/filter/sort, selected/full JSON, reload persistence, validation and mobile layout.
+Passed: 1,000 distinct records over HTTP, 671 samples per channel, end marker and 1,001 rejection.
+Passed: two consecutive random batches of 1,000 through the front-end submit handler and local HTTP solver yielded 2,000 distinct IDs. Reusing the first seed reproduced all first-run IDs and added zero duplicates. Latest-run and all-record JSON exports contained both 671-point spectral channels for each record. This integration run used Node with DOM stand-ins.
